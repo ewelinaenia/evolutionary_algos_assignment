@@ -1,7 +1,7 @@
 from typing import List
 import numpy as np
 import GA as ga_module
-from GA import studentnumber1_studentnumber2_GA
+from GA import s5007216_s3981282_GA
 # you need to install this package `ioh`. Please see documentations here:
 # https://iohprofiler.github.io/IOHexp/ and
 # https://pypi.org/project/ioh/
@@ -45,7 +45,7 @@ def tune_hyperparameters() -> List:
         for c, (pop_size, mutation_rate, crossover_rate) in enumerate(configs):
             ga_module.budget = run_budget // pop_size * pop_size
             for j, problem in enumerate(problems):
-                studentnumber1_studentnumber2_GA(problem, population_size=pop_size, mutation_rate=mutation_rate,
+                s5007216_s3981282_GA(problem, population_size=pop_size, mutation_rate=mutation_rate,
                                                  crossover_rate=crossover_rate, seed=base_seed + 1000 * (j + 1) + rnd)
                 used += problem.state.evaluations
                 fitness[c, j] = problem.state.current_best.y

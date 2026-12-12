@@ -11,7 +11,7 @@ dimension = 10
 # `np.random.seed(some integer, e.g., 42)`
 np.random.seed(42)
  
-def studentnumber1_studentnumber2_ES(problem):
+def s5007216_s3981282_ES(problem):
     n = problem.meta_data.n_variables
     lb, ub = np.asarray(problem.bounds.lb, dtype=float), np.asarray(problem.bounds.ub, dtype=float)
     span = ub - lb
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     # this how you run your algorithm with 20 repetitions/independent run
     F23, _logger = create_problem(23)
     for run in range(20): 
-        studentnumber1_studentnumber2_ES(F23)
+        s5007216_s3981282_ES(F23)
         F23.reset() # it is necessary to reset the problem after each independent run
     _logger.close() # after all runs, it is necessary to close the logger to make sure all data are written to the folder
  
