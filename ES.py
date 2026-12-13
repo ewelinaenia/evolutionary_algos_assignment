@@ -95,6 +95,22 @@ if __name__ == "__main__":
         s5007216_s3981282_ES(F23)
         F23.reset() # it is necessary to reset the problem after each independent run
     _logger.close() # after all runs, it is necessary to close the logger to make sure all data are written to the folder
- 
- 
+    np.random.seed(42)
+    l = logger.Analyzer(
+        root="data",
+        folder_name="bbob",
+        algorithm_name="evolution strategy",
+        algorithm_info="Practical assignment part2 of the EA course",
+    )
+    for dimension in [2, 5, 20]:
+        budget = 10000 * dimension
+        for fid in range(1, 25):
+            for instance in range(1, 26):
+                problem = get_problem(fid, dimension=dimension, instance=instance, problem_class=ProblemClass.BBOB)
+                problem.attach_logger(l)
+                s5007216_s3981282_ES(problem)
+                problem.reset()
+                problem.detach_logger()
+            print(f"F{fid} {dimension}D done")
+    l.close()
  
